@@ -2,32 +2,23 @@ import java.awt.Color;
 import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
 import javax.swing.JButton;
-import javax.swing.JLabel;
 import javax.swing.JPanel;
-import javax.swing.JTextField;
 
 public class NEOPanel extends JPanel {
-    private JTextField textField = new JTextField();
-    private JLabel instructions = new JLabel("Please enter your NASA API key 2:");
-    private JButton request = new JButton("Request");
+    private final JButton request = new JButton("Request");
 
-    public NEOPanel() {
-        this.add(instructions);
-        this.add(textField);
-        this.add(request);
+    public NEOPanel(Window w) {
+        this.setName("NEO Panel");
         this.setLayout(new FlowLayout(FlowLayout.CENTER));
         this.setBackground(Color.gray);
-        initializeListener(request);
+        this.add(request);
+        initializeListener();
     }
 
-    private void initializeListener(JButton b) {
+    private void initializeListener() {
         // Make an event listener for the "Confirm" button.
-        b.addActionListener((ActionEvent e) -> {
-            if (!textField.getText().equals("")){
-                //System.out.println(key);
-            } else {}
+        request.addActionListener((ActionEvent e) -> {
+            System.out.println("Request from NEO pane pressed!");
         });
     }
-
-    
 }
